@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Genereaza cartele optice compatibile cu interfoanele Electra pentru printat 3D">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Cartela Electra V2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Generator Cartela Electra V2</h1>
+
+    <main>
+      <section class="panel controls">
+        <label for="codeInput">Cod</label>
+        <input id="codeInput" type="number" min="0" max="16383" step="1" value="12345" inputmode="numeric">
+        <div class="hint" id="codeHint"></div>
+
+        <label>Tip cod</label>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="bits" value="14" checked> 14 biti</label>
+          <label class="radio"><input type="radio" name="bits" value="12"> 12 biti</label>
+        </div>
+
+        <label for="scaleRange">Zoom <span id="scaleValue">7</span> px/mm (vizualizare)</label>
+        <input id="scaleRange" type="range" min="3" max="14" step="1" value="7">
+
+        <label>Downloadeaza</label>
+        <div class="buttons">
+          <button id="btnSvg">SVG</button>
+          <button id="btnStl">STL</button>
+          <button id="btnPng">PNG</button>
+        </div>
+        <div class="info">
+          <div><span>Binar</span><code id="binOut"></code></div>
+          <div><span>Lungime cod</span><code id="codeLenOut"></code></div>
+        </div>
+        <div class="info">
+          <div><span>Downloadeaza in formatul STL pentru a printa 3d (testat), sau SVG/PNG pentru a printa pe folie (netestat)</span></div>
+          <div><a href="terms.html">Termeni si conditii</a></div>
+          <div><a href="javascript:void(0)" onclick="info()">Mai multe informatii</a></div>
+        </div>
+      </section>
+
+      <section class="panel preview">
+        <svg id="cardSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartela"></svg>
+      </section>
+    </main>
+  </div>
+  <div class="info_popup" id="info_popup">
+    <span style="color: #ff0000; font-size: 18px;" onclick="close_info()">×</span> 
+    <h1>Mai multe informatii</h1>
+
+    <h4>Setarile optime pentru printat 3D</h4>
+    <p>15-25% infill, orice filament NEGRU!! (preferabil PETG), fara modificari la scaling</p>
+
+    <h4>Cum a fost facut</h4>
+    <p>Este bazat pe dimensiunile extrase din programul oficial Electra, combinat cu algoritmul de generare din versiunea trecuta.</p>
+    
+    <h4>Diferenta intre V1 si V2</h4>
+    <p>V1 are dimensiunile incorecte, fiind masurate cu rigla...</p>
+
+    <h4>ATENTIE!</h4>
+    <p>Doar modelul 3D (STL) a fost testat pentru dimensiunile corecte. SVG si PNG sunt doar ca scop informativ, nu este garantat ca acestea vor functiona.</p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
