@@ -1,5 +1,5 @@
 const CARD = {
-  width: 24, length: 82, thickness: 6, rail: 2,
+  width: 24, length: 82, thickness: 2.8, rail: 2,
   detect: 3.8, handleLen: 21
 };
 
